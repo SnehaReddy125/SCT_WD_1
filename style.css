@@ -1,0 +1,135 @@
+:root {
+  --nav-height: 72px;
+  --nav-height-scrolled: 60px;
+  --bg: #0b1220;
+  --bg-elevated: rgba(11, 18, 32, 0.9);
+  --link: #e8edf7;
+  --muted: #93a1bd;
+  --accent: #5b9cff;
+  --underline: currentColor;
+  --ring: rgba(91, 156, 255, 0.35);
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #121a30;
+  color: var(--link);
+}
+
+/* Navigation bar */
+.site-nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  background: transparent;
+  transition: all 0.25s ease;
+  z-index: 1000;
+}
+
+.site-nav.scrolled {
+  height: var(--nav-height-scrolled);
+  background: var(--bg-elevated);
+  box-shadow: 0 6px 24px -10px rgba(0,0,0,.6);
+  backdrop-filter: blur(6px);
+}
+
+.nav-inner {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: linear-gradient(45deg, #5b9cff, #b476ff);
+}
+
+.nav-spacer {
+  flex: 1;
+}
+
+.nav-links {
+  display: flex;
+  gap: 10px;
+}
+
+.nav-link {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.nav-link:hover {
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+.nav-link.active {
+  color: white;
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* Call to action */
+.cta {
+  background: var(--accent);
+  color: white !important;
+}
+
+/* Mobile menu */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.nav-drawer {
+  display: none;
+  flex-direction: column;
+  background: var(--bg-elevated);
+  padding: 10px;
+}
+
+.nav-drawer.open {
+  display: flex;
+}
+
+/* Page sections */
+main {
+  padding-top: 100px;
+}
+section {
+  min-height: 100vh;
+  padding: 20px;
+}
